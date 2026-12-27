@@ -255,6 +255,13 @@ jobs:
             ${{ steps.refs.outputs.work_dir }}/runtime/inputs.json
           key: ${{ steps.seed-key.outputs.key }}-${{ inputs.os }}-${{ inputs.page_size }}-multiboot-${{ inputs.data_size_gib }}g
 
+      - name: Preserve the installed Data seed for reproducible Focus Pen testing
+        if: inputs.os == 'macos' && inputs.page_size == '16k' && inputs.ram == '12gb' && inputs.data_size_gib == '216' && inputs.macos_part_label == 'unixnu'
+        run: |
+          mkdir -p "${{ steps.refs.outputs.work_dir }}/runtime"
+          cp seed/installed-scratch-data.img "${{ steps.refs.outputs.work_dir }}/runtime/data.dbr"
+          sha256sum "${{ steps.refs.outputs.work_dir }}/runtime/data.dbr"
+
       - name: package payload and UEFI
         working-directory: device
         env:
