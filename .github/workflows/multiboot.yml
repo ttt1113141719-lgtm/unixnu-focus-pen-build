@@ -249,6 +249,7 @@ jobs:
 
       - uses: actions/cache/restore@v4
         id: data-cache
+        if: ${{ false }}
         with:
           path: |
             ${{ steps.refs.outputs.work_dir }}/runtime/data.dbr
@@ -260,6 +261,7 @@ jobs:
         run: |
           mkdir -p "${{ steps.refs.outputs.work_dir }}/runtime"
           cp device/seed/installed-scratch-data.img "${{ steps.refs.outputs.work_dir }}/runtime/data.dbr"
+          rm -f "${{ steps.refs.outputs.work_dir }}/runtime/inputs.json"
           actual=$(shasum -a 256 "${{ steps.refs.outputs.work_dir }}/runtime/data.dbr" | awk '{print $1}')
           echo "installed Data seed sha256=$actual"
           test "$actual" = "b61546dc4bc094a61a944ea5c842419a0275cbe2a9ec27cf0909018eb72cb68c"
@@ -432,7 +434,7 @@ jobs:
           zstd -T0 -3 --sparse "../$WORK_DIR/userdata/userdata-root.img" -o "../$WORK_DIR/userdata/userdata-root.img.zst"
 
       - uses: actions/cache/save@v4
-        if: always() && steps.data-cache.outputs.cache-hit != 'true' && hashFiles(format('{0}/runtime/data.dbr', steps.refs.outputs.work_dir)) != ''
+        if: ${{ false }}
         with:
           path: |
             ${{ steps.refs.outputs.work_dir }}/runtime/data.dbr
