@@ -259,8 +259,10 @@ jobs:
         if: inputs.os == 'macos' && inputs.page_size == '16k' && inputs.ram == '12gb' && inputs.data_size_gib == '216' && inputs.macos_part_label == 'unixnu'
         run: |
           mkdir -p "${{ steps.refs.outputs.work_dir }}/runtime"
-          cp seed/installed-scratch-data.img "${{ steps.refs.outputs.work_dir }}/runtime/data.dbr"
-          sha256sum "${{ steps.refs.outputs.work_dir }}/runtime/data.dbr"
+          cp device/seed/installed-scratch-data.img "${{ steps.refs.outputs.work_dir }}/runtime/data.dbr"
+          actual=$(shasum -a 256 "${{ steps.refs.outputs.work_dir }}/runtime/data.dbr" | awk '{print $1}')
+          echo "installed Data seed sha256=$actual"
+          test "$actual" = "b61546dc4bc094a61a944ea5c842419a0275cbe2a9ec27cf0909018eb72cb68c"
 
       - name: package payload and UEFI
         working-directory: device
